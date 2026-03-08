@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>节奏生活隐私政策</title>
+  <meta name="description" content="节奏生活隐私政策，说明纯本地版本如何处理任务数据、复盘记录、本地音乐导入与后台播放相关信息。">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-strong: rgba(255, 255, 255, 0.92);
+      --text: #152033;
+      --muted: #5c6880;
+      --line: rgba(21, 32, 51, 0.12);
+      --primary: #1f6fff;
+      --primary-soft: rgba(31, 111, 255, 0.12);
+      --accent: #17a398;
+      --shadow: 0 20px 50px rgba(31, 47, 86, 0.12);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --max-width: 960px;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(31, 111, 255, 0.18), transparent 34%),
+        radial-gradient(circle at top right, rgba(23, 163, 152, 0.16), transparent 28%),
+        linear-gradient(180deg, #eef4ff 0%, #f7f9fc 38%, #eef3f8 100%);
+      line-height: 1.75;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      width: min(calc(100% - 32px), var(--max-width));
+      margin: 0 auto;
+      padding: 48px 0 72px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 36px 32px 30px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(140deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.74)),
+        linear-gradient(135deg, rgba(31, 111, 255, 0.08), rgba(23, 163, 152, 0.08));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -60px auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(31, 111, 255, 0.2), transparent 68%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .meta-card {
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface-strong);
+    }
+
+    .meta-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .meta-value {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 24px;
+      align-items: start;
+    }
+
+    .toc,
+    .article {
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .toc {
+      position: sticky;
+      top: 24px;
+      padding: 20px;
+    }
+
+    .toc h2 {
+      margin: 0 0 14px;
+      font-size: 15px;
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .toc li + li {
+      margin-top: 8px;
+    }
+
+    .article {
+      padding: 10px;
+    }
+
+    .section {
+      padding: 26px 22px;
+      border-radius: 22px;
+    }
+
+    .section + .section {
+      margin-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section h2 {
+      margin: 0 0 14px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .section p,
+    .section li {
+      font-size: 15px;
+      color: #22314a;
+    }
+
+    .section ul,
+    .section ol {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+
+    .section li + li {
+      margin-top: 8px;
+    }
+
+    .callout {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border: 1px solid rgba(23, 163, 152, 0.2);
+      border-radius: var(--radius-md);
+      background: rgba(23, 163, 152, 0.08);
+      color: #124f4a;
+    }
+
+    .footer {
+      margin-top: 24px;
+      padding: 20px 24px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    code {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(21, 32, 51, 0.06);
+      color: #1241a8;
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-size: 0.95em;
+    }
+
+    @media (max-width: 860px) {
+      .page {
+        width: min(calc(100% - 24px), var(--max-width));
+        padding-top: 24px;
+      }
+
+      .content {
+        grid-template-columns: 1fr;
+      }
+
+      .toc {
+        position: static;
+      }
+
+      .hero {
+        padding: 28px 22px 24px;
+      }
+
+      .article {
+        padding: 4px;
+      }
+
+      .section {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">节奏生活 · 隐私政策</div>
+      <h1>纯本地使用，信息处理边界清晰可读</h1>
+      <p>
+        本页面用于说明“节奏生活”在当前首发版本中如何处理任务数据、复盘记录、本地音乐导入与后台播放相关信息。
+        当前版本为纯本地应用，不提供账号、云同步、广告、订阅或其他联网数据服务。
+      </p>
+      <div class="meta">
+        <div class="meta-card">
+          <span class="meta-label">更新日期</span>
+          <span class="meta-value">2026 年 3 月 8 日</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">生效日期</span>
+          <span class="meta-value">2026 年 3 月 8 日</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">开发者主体</span>
+          <span class="meta-value">李鹏亮</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">联系邮箱</span>
+          <span class="meta-value"><a href="mailto:475694527@qq.com">475694527@qq.com</a></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="content">
+      <aside class="toc">
+        <h2>目录</h2>
+        <ol>
+          <li><a href="#section-1">我们如何处理信息</a></li>
+          <li><a href="#section-2">本地存储的信息及用途</a></li>
+          <li><a href="#section-3">本地音乐导入说明</a></li>
+          <li><a href="#section-4">后台播放与通知栏控制</a></li>
+          <li><a href="#section-5">权限使用说明</a></li>
+          <li><a href="#section-6">不涉及的高敏感信息</a></li>
+          <li><a href="#section-7">数据管理方式</a></li>
+          <li><a href="#section-8">信息保护方式</a></li>
+          <li><a href="#section-9">未成年人说明</a></li>
+          <li><a href="#section-10">政策更新</a></li>
+          <li><a href="#section-11">联系我们</a></li>
+        </ol>
+      </aside>
+
+      <article class="article">
+        <section class="section" id="section-1">
+          <h2>1. 我们如何处理信息</h2>
+          <p>欢迎使用“节奏生活”。本应用由李鹏亮开发并运营。</p>
+          <p>
+            在当前版本中，“节奏生活”主要在设备本地完成任务管理、复盘记录、背景音乐播放和本地音乐导入等功能。
+            除非本政策另有明确说明，当前版本不会主动将你的个人信息上传至开发者服务器，也不会提供在线账号、在线同步或在线音乐服务。
+          </p>
+        </section>
+
+        <section class="section" id="section-2">
+          <h2>2. 我们在本地存储的信息及用途</h2>
+          <p>为了实现应用核心功能，当前版本会在设备本地存储以下信息：</p>
+          <ol>
+            <li>任务与计划数据，包括今日任务、明日计划、任务状态、任务时间、拆解后的子任务等，用于实现任务管理与状态流转功能。</li>
+            <li>复盘记录数据，包括每日复盘内容、标签、归档状态等，用于实现日常反思与历史复盘功能。</li>
+            <li>个性化偏好设置，包括主题模式、背景音乐选择、播放进度、播放模式、收藏状态、桌面卡片标识等，用于改善使用体验和恢复上次使用状态。</li>
+          </ol>
+          <div class="callout">上述信息均保存在设备本地，用于支持应用正常运行，不用于用户画像、广告投放或远程分析。</div>
+        </section>
+
+        <section class="section" id="section-3">
+          <h2>3. 本地音乐导入说明</h2>
+          <p>“节奏生活”支持用户主动导入本地音频文件作为背景音乐。</p>
+          <p>当你主动点击“导入本地音乐”并通过系统文件选择器选择音频文件后，应用会读取你所选择的音频文件，并将其复制到应用私有目录，用于后续本地播放。</p>
+          <ul>
+            <li>仅在你主动操作时读取你选择的文件。</li>
+            <li>仅处理你明确选择的音频文件。</li>
+            <li>导入后的音频仅用于本地播放。</li>
+            <li>不会将导入的音频上传、共享、同步到服务器。</li>
+            <li>不会基于导入音频开展内容分析、画像或推荐。</li>
+          </ul>
+        </section>
+
+        <section class="section" id="section-4">
+          <h2>4. 后台播放与通知栏控制说明</h2>
+          <p>
+            “节奏生活”支持背景音乐播放功能。若你在应用内主动开启“允许后台播放”，应用可在后台继续维持背景音乐播放，并在系统通知栏或相关系统播控区域提供播放控制能力。
+          </p>
+          <p>若你关闭该功能，退出应用后背景音乐将停止播放，应用不会继续维持后台播放状态。该能力仅用于实现你主动选择的本地背景音乐播放体验。</p>
+        </section>
+
+        <section class="section" id="section-5">
+          <h2>5. 权限使用说明</h2>
+          <p>当前版本使用的主要权限如下：</p>
+          <ul>
+            <li><code>ohos.permission.KEEP_BACKGROUND_RUNNING</code>：用于在你主动开启后台播放功能时，维持背景音乐在后台继续播放。</li>
+          </ul>
+          <p>当前版本已移除 <code>ohos.permission.INTERNET</code>，不以联网能力作为首发版本的基础能力。</p>
+        </section>
+
+        <section class="section" id="section-6">
+          <h2>6. 当前版本不涉及的高敏感信息</h2>
+          <p>当前版本不会主动收集或上传以下高敏感个人信息：</p>
+          <ul>
+            <li>位置信息</li>
+            <li>通讯录信息</li>
+            <li>短信信息</li>
+            <li>通话信息</li>
+            <li>相机内容</li>
+            <li>麦克风录音内容</li>
+          </ul>
+          <p>当前版本也未接入广告、支付、统计、崩溃分析、账号登录等第三方 SDK，不会向第三方共享你的个人信息。</p>
+        </section>
+
+        <section class="section" id="section-7">
+          <h2>7. 你的数据管理方式</h2>
+          <p>你可以通过以下方式管理本地数据：</p>
+          <ul>
+            <li>在应用内删除任务或计划数据</li>
+            <li>在应用内删除复盘记录</li>
+            <li>在应用内删除已导入的本地音乐</li>
+            <li>通过卸载应用移除保存在应用私有目录中的本地数据</li>
+          </ul>
+          <p>请注意，设备系统层面的缓存或备份行为可能受系统机制影响；如无特殊系统级保留策略，卸载应用后，应用私有目录中的数据通常会被一并清除。</p>
+        </section>
+
+        <section class="section" id="section-8">
+          <h2>8. 我们如何保护你的信息</h2>
+          <ul>
+            <li>尽量减少不必要的权限申请</li>
+            <li>将业务数据和偏好设置保存在设备本地</li>
+            <li>仅在你主动触发时处理本地音乐导入</li>
+            <li>不提供当前版本并不需要的联网数据处理能力</li>
+          </ul>
+          <p>但请你理解，任何本地软件环境都无法保证绝对安全。建议你妥善保管自己的设备，并及时更新系统版本。</p>
+        </section>
+
+        <section class="section" id="section-9">
+          <h2>9. 未成年人说明</h2>
+          <p>如果你是未成年人，建议在监护人指导下阅读并使用本应用。当前版本不面向未成年人提供专门的注册、社交、支付或内容分发能力。</p>
+        </section>
+
+        <section class="section" id="section-10">
+          <h2>10. 本隐私政策的更新</h2>
+          <p>如果未来版本新增联网、账号、云同步、订阅、广告或其他涉及个人信息处理的新能力，我们会在新版本上线前同步更新本隐私政策，并在必要时重新征求你的授权或同意。</p>
+        </section>
+
+        <section class="section" id="section-11">
+          <h2>11. 联系我们</h2>
+          <p>如果你对本隐私政策有任何疑问、意见、建议或数据处理相关诉求，请通过以下方式联系我们：</p>
+          <ul>
+            <li>开发者主体：李鹏亮</li>
+            <li>联系邮箱：<a href="mailto:475694527@qq.com">475694527@qq.com</a></li>
+          </ul>
+          <div class="callout">当前页面可作为提审阶段的公开隐私政策页面使用；后续你的小世界网站上线后，可迁移到正式站点并保持链接更新。</div>
+        </section>
+      </article>
+    </section>
+
+    <footer class="footer">
+      本页面对应项目仓库中的隐私政策文档版本。如后续版本新增联网、账号、订阅、广告或其他新型数据处理能力，本页面将同步更新。
+    </footer>
+  </main>
+</body>
+</html>
